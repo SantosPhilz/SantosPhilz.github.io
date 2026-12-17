@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title description">
+<title id="title">SQLite toolkit relational schema</title>
+<desc id="description">One customer row can have zero or more sale records. Each sale belongs to exactly one customer through sale.customer_id referencing customer.id. Customer and sale each have an integer primary key.</desc>
+<defs><style>
+text{font-family:Arial,sans-serif;fill:#17334b}.title{font-size:32px;font-weight:bold}.name{font-size:21px;font-weight:bold;fill:white}.body{font-size:15px;fill:#334e63}.field{font-family:monospace;font-size:15px;fill:#17334b}.key{font-size:13px;font-weight:bold;fill:#2a696d}.t{fill:white;stroke:#a8becd;stroke-width:1.5}.rule{stroke:#e2ebf1}.edge{stroke:#39767c;stroke-width:2;fill:none}
+</style></defs>
+<rect width="1000" height="440" rx="18" fill="#eef5f8"/>
+<text x="36" y="52" class="title">SQLite sales schema</text>
+<text x="36" y="80" class="body">Two tables with explicit keys and distinct grains</text>
+<rect x="36" y="127" width="362" height="211" rx="11" class="t"/>
+<path d="M47 127h340a11 11 0 0 1 11 11v38H36v-38a11 11 0 0 1 11-11" fill="#214762"/>
+<text x="56" y="160" class="name">customer</text>
+<text x="56" y="204" class="body">Grain: one row per customer</text>
+<path d="M56 222H376 M56 258H376" class="rule"/>
+<text x="56" y="246" class="key">PK</text><text x="105" y="246" class="field">id  INTEGER</text>
+<text x="105" y="282" class="field">segment  TEXT</text>
+<rect x="558" y="127" width="406" height="258" rx="11" class="t"/>
+<path d="M569 127h384a11 11 0 0 1 11 11v38H558v-38a11 11 0 0 1 11-11" fill="#214762"/>
+<text x="578" y="160" class="name">sale</text>
+<text x="578" y="204" class="body">Grain: one row per sale</text>
+<path d="M578 222H944 M578 258H944 M578 294H944 M578 330H944" class="rule"/>
+<text x="578" y="246" class="key">PK</text><text x="627" y="246" class="field">id  INTEGER</text>
+<text x="578" y="282" class="key">FK</text><text x="627" y="282" class="field">customer_id  INTEGER</text>
+<text x="627" y="318" class="field">month  TEXT (YYYY-MM)</text>
+<text x="627" y="354" class="field">net_cents  INTEGER (≥ 0)</text>
+<path d="M398 239H474V277H558" class="edge"/>
+<text x="409" y="229" class="key">1</text><text x="515" y="267" class="key">0..*</text>
+<text x="36" y="414" class="body">Each sale references one customer. A customer can have zero or many sales.</text>
+</svg>

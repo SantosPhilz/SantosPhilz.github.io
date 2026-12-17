@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="208" viewBox="0 0 720 208" role="img" aria-labelledby="title summary">
+<title id="title">Experiment effects in percentage points</title>
+<desc id="summary">Point estimates and 95 percent intervals. Exact values are in the accompanying table.</desc>
+<rect width="720" height="208" rx="14" fill="#f3f7f6"/>
+<text x="24" y="33" font-family="sans-serif" font-size="21" fill="#153b39">Effect of onboarding variation</text>
+<line x1="300" x2="300" y1="50" y2="151" stroke="#718381" stroke-dasharray="4 4"/>
+<text x="22" y="86" font-family="sans-serif" fill="#153b39">Activation</text>
+<line x1="340.6" x2="577.2" y1="81" y2="81" stroke="#007b67" stroke-width="4"/>
+<circle cx="458.9" cy="81" r="6" fill="#007b67"/>
+<text x="22" y="133" font-family="sans-serif" fill="#153b39">Help-Request</text>
+<line x1="240.1" x2="350.7" y1="128" y2="128" stroke="#007b67" stroke-width="4"/>
+<circle cx="295.4" cy="128" r="6" fill="#007b67"/>
+<text x="190.0" y="178" text-anchor="middle" font-family="sans-serif" fill="#153b39">-5 pp</text>
+<text x="300.0" y="178" text-anchor="middle" font-family="sans-serif" fill="#153b39">+0 pp</text>
+<text x="410.0" y="178" text-anchor="middle" font-family="sans-serif" fill="#153b39">+5 pp</text>
+<text x="520.0" y="178" text-anchor="middle" font-family="sans-serif" fill="#153b39">+10 pp</text>
+<text x="630.0" y="178" text-anchor="middle" font-family="sans-serif" fill="#153b39">+15 pp</text>
+</svg>

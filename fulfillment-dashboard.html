@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fulfillment performance | portfolio demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#132a28;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:2rem auto 4rem} header{background:#123a38;color:#fff;padding:1.75rem;border-radius:20px}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.2em 0;letter-spacing:-.04em}p{margin:.5em 0}
+fieldset{border:0;padding:1.2rem 0}select{font:inherit;margin-left:.5rem} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+article,section.panel{background:white;border:1px solid #dfe6dc;border-radius:14px;padding:1rem}article strong{display:block;font-size:1.7rem}
+.panel{margin-top:1rem}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.45rem .7rem;text-align:right;border-bottom:1px solid #e8eee8}td:first-child,th:first-child{text-align:left}
+meter{width:9rem;vertical-align:middle}.late{color:#8f2d10;font-weight:650}small{color:#45645e} header small{color:#c0e0d4}
+</style>
+<main><header><small>CLIENT-STYLE CASE STUDY · SYNTHETIC ORDERS</small><h1>Fulfillment performance</h1>
+<p>Find where delivery reliability needs attention, without confusing undelivered orders with late deliveries.</p></header>
+<fieldset><label>Region <select id="region"><option>All regions</option><option>North</option><option>Central</option><option>South</option></select></label></fieldset>
+<section class="cards" id="cards" aria-live="polite"></section>
+<section class="panel"><h2>Monthly delivery reliability</h2><p><small>On-time deliveries ÷ delivered orders. The simulated service target is 90%.</small></p>
+<div class="scroll"><table><thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Delivered</th><th scope="col">On time</th><th scope="col">Target status</th></tr></thead><tbody id="trend"></tbody></table></div></section>
+<section class="panel"><h2>Decision note</h2><p id="note"></p><p><small>Undelivered orders are included in order counts, excluded from on-time rate. Recorded order value is not recognized revenue. All data are synthetic.</small></p></section>
+</main><script>
+"use strict";
+const rows=[{"month":"2025-01","region":"Central","orders":48,"delivered":47,"on_time":39,"units":435,"revenue_cents":351803},{"month":"2025-01","region":"North","orders":51,"delivered":50,"on_time":44,"units":430,"revenue_cents":337948},{"month":"2025-01","region":"South","orders":56,"delivered":56,"on_time":50,"units":484,"revenue_cents":356459},{"month":"2025-02","region":"Central","orders":49,"delivered":45,"on_time":41,"units":424,"revenue_cents":369579},{"month":"2025-02","region":"North","orders":60,"delivered":59,"on_time":55,"units":555,"revenue_cents":426934},{"month":"2025-02","region":"South","orders":46,"delivered":45,"on_time":40,"units":424,"revenue_cents":305819},{"month":"2025-03","region":"Central","orders":64,"delivered":59,"on_time":50,"units":616,"revenue_cents":501999},{"month":"2025-03","region":"North","orders":44,"delivered":42,"on_time":38,"units":413,"revenue_cents":326941},{"month":"2025-03","region":"South","orders":51,"delivered":49,"on_time":43,"units":475,"revenue_cents":407851},{"month":"2025-04","region":"Central","orders":45,"delivered":41,"on_time":37,"units":449,"revenue_cents":358964},{"month":"2025-04","region":"North","orders":48,"delivered":45,"on_time":38,"units":450,"revenue_cents":350179},{"month":"2025-04","region":"South","orders":54,"delivered":52,"on_time":46,"units":437,"revenue_cents":354445},{"month":"2025-05","region":"Central","orders":40,"delivered":35,"on_time":31,"units":343,"revenue_cents":244544},{"month":"2025-05","region":"North","orders":47,"delivered":45,"on_time":42,"units":443,"revenue_cents":358613},{"month":"2025-05","region":"South","orders":48,"delivered":47,"on_time":43,"units":449,"revenue_cents":318580},{"month":"2025-06","region":"Central","orders":44,"delivered":43,"on_time":40,"units":447,"revenue_cents":355186},{"month":"2025-06","region":"North","orders":42,"delivered":40,"on_time":37,"units":367,"revenue_cents":258578},{"month":"2025-06","region":"South","orders":39,"delivered":37,"on_time":34,"units":342,"revenue_cents":291965},{"month":"2025-07","region":"Central","orders":52,"delivered":50,"on_time":46,"units":543,"revenue_cents":420797},{"month":"2025-07","region":"North","orders":55,"delivered":52,"on_time":49,"units":487,"revenue_cents":396671},{"month":"2025-07","region":"South","orders":61,"delivered":60,"on_time":57,"units":546,"revenue_cents":384798},{"month":"2025-08","region":"Central","orders":46,"delivered":43,"on_time":38,"units":412,"revenue_cents":365172},{"month":"2025-08","region":"North","orders":46,"delivered":43,"on_time":34,"units":322,"revenue_cents":235722},{"month":"2025-08","region":"South","orders":43,"delivered":40,"on_time":23,"units":337,"revenue_cents":246332},{"month":"2025-09","region":"Central","orders":37,"delivered":37,"on_time":31,"units":334,"revenue_cents":246882},{"month":"2025-09","region":"North","orders":55,"delivered":51,"on_time":46,"units":586,"revenue_cents":470430},{"month":"2025-09","region":"South","orders":59,"delivered":56,"on_time":39,"units":519,"revenue_cents":400437},{"month":"2025-10","region":"Central","orders":58,"delivered":54,"on_time":52,"units":443,"revenue_cents":356385},{"month":"2025-10","region":"North","orders":50,"delivered":49,"on_time":44,"units":473,"revenue_cents":394038},{"month":"2025-10","region":"South","orders":58,"delivered":54,"on_time":35,"units":516,"revenue_cents":397758},{"month":"2025-11","region":"Central","orders":47,"delivered":44,"on_time":42,"units":406,"revenue_cents":315668},{"month":"2025-11","region":"North","orders":48,"delivered":45,"on_time":40,"units":427,"revenue_cents":318996},{"month":"2025-11","region":"South","orders":49,"delivered":48,"on_time":38,"units":415,"revenue_cents":310246},{"month":"2025-12","region":"Central","orders":54,"delivered":52,"on_time":45,"units":451,"revenue_cents":361739},{"month":"2025-12","region":"North","orders":51,"delivered":49,"on_time":45,"units":467,"revenue_cents":359051},{"month":"2025-12","region":"South","orders":55,"delivered":48,"on_time":33,"units":525,"revenue_cents":407992}];
+const keys=["orders","delivered","on_time","revenue_cents"];
+function roll(list){return Object.fromEntries(keys.map(k=>[k,list.reduce((a,b)=>a+b[k],0)]));}
+function ratio(x){return x.delivered ? x.on_time/x.delivered : null;}
+const integer=new Intl.NumberFormat("en");
+const pct=x=>x===null?"N/A":(x*100).toFixed(1)+"%";
+const money=new Intl.NumberFormat("en",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function refresh(){
+  const region=document.querySelector("#region").value;
+  const subset=rows.filter(x=>region==="All regions"||x.region===region);
+  const total=roll(subset);
+  const tiles=[["Orders",integer.format(total.orders)],["Delivered",integer.format(total.delivered)],["On-time rate",pct(ratio(total))],["Order value",money.format(total.revenue_cents/100)]];
+  document.querySelector("#cards").innerHTML=tiles.map(([name,value])=>"<article>"+name+"<strong>"+value+"</strong></article>").join("");
+  const months=[...new Set(subset.map(x=>x.month))].map(month=>({month,...roll(subset.filter(x=>x.month===month))}));
+  const below=months.filter(x=>ratio(x)!==null&&ratio(x)<.90);
+  document.querySelector("#trend").innerHTML=months.map(row=>{
+    const rate=ratio(row);
+    return "<tr><th scope='row'>"+row.month+"</th><td>"+row.orders+"</td><td>"+row.delivered+"</td><td>"+
+      (rate===null?"N/A":"<meter min='0' max='1' value='"+rate+"' aria-label='On-time delivery rate'></meter> "+pct(rate))+
+      "</td><td>"+(rate===null?"Unavailable":rate>=.90?"At target":"<span class='late'>Below target</span>")+"</td></tr>";
+  }).join("");
+  const worst=below.sort((a,b)=>ratio(a)-ratio(b))[0];
+  document.querySelector("#note").textContent=worst
+    ? below.length+" month(s) missed target. Start by investigating "+worst.month+" ("+pct(ratio(worst))+"); compare routes and carriers before attributing a cause."
+    : "No month with a reported on-time rate missed the simulated target.";
+}
+document.querySelector("#region").addEventListener("change",refresh);refresh();
+</script></html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" role="img" aria-labelledby="title description">
+<title id="title">Monthly indicator refresh architecture</title>
+<desc id="description">A local simulated JSON fixture enters Python validation, then writes a CSV, Markdown report, and SHA-256 audit. Optionally, the same fixture enters Apps Script validation and a dedicated Google Sheets tab. Neither route calls a live API.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4 0 8Z" fill="#39767c"/></marker><style>
+text{font-family:Arial,sans-serif;fill:#17334b}.label{font-size:13px;font-weight:bold;letter-spacing:1.2px;fill:#37676e}.title{font-size:32px;font-weight:bold}.name{font-size:19px;font-weight:bold}.body{font-size:15px;fill:#334e63}.foot{font-size:14px;fill:#334e63}.box{fill:#fff;stroke:#a8becd;stroke-width:1.5}.link{stroke:#39767c;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect width="1000" height="465" rx="18" fill="#eef5f8"/>
+<text x="36" y="52" class="title">Monthly indicator refresh</text>
+<text x="36" y="80" class="body">Local, reproducible processing of a simulated JSON source</text>
+<text x="339" y="124" class="label">PRIMARY • PYTHON</text>
+<text x="339" y="267" class="label">OPTIONAL • GOOGLE SHEETS SAMPLE</text>
+<rect x="36" y="174" width="242" height="115" rx="11" class="box"/>
+<text x="54" y="205" class="name">Simulated JSON fixture</text>
+<text x="54" y="233" class="body">Monthly indicator values</text>
+<text x="54" y="257" class="body">Period × region × indicator</text>
+<path d="M278 196H305V180H321" class="link"/>
+<path d="M278 259H305V323H321" class="link"/>
+<rect x="326" y="139" width="300" height="97" rx="11" class="box"/>
+<text x="344" y="169" class="name">Validate and normalize</text>
+<text x="344" y="194" class="body">Check schema, units and unique grain</text>
+<text x="344" y="216" class="body">Preserve zero; flag null as missing</text>
+<path d="M626 187H651" class="link"/>
+<rect x="658" y="139" width="306" height="97" rx="11" class="box"/>
+<text x="676" y="169" class="name">Write local outputs</text>
+<text x="676" y="194" class="body">CSV, Markdown report and audit JSON</text>
+<text x="676" y="216" class="body">SHA-256 fingerprints and row counts</text>
+<rect x="326" y="282" width="300" height="97" rx="11" class="box"/>
+<text x="344" y="312" class="name">Validate in Apps Script</text>
+<text x="344" y="337" class="body">Paste the same fixture into a tab</text>
+<text x="344" y="359" class="body">Run the sample manually</text>
+<path d="M626 330H651" class="link"/>
+<rect x="658" y="282" width="306" height="97" rx="11" class="box"/>
+<text x="676" y="312" class="name">Write to a dedicated tab</text>
+<text x="676" y="337" class="body">Normalized indicator rows</text>
+<text x="676" y="359" class="body">Transformation tested locally</text>
+<text x="36" y="424" class="foot">No live API, scheduled trigger or hosted deployment.</text>
+</svg>

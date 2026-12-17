@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual results | Philip Ajayi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#193642;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:2rem auto 4rem} header{background:#122e3c;color:white;border-radius:20px;padding:1.55rem 2rem}header a{color:#b4eddf}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.1em 0;letter-spacing:-.04em}header p{margin:.5em 0}
+.grid{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:1rem}
+article{min-width:0;background:white;border:1px solid #d5e0dc;border-radius:14px;padding:1rem}article h2{margin:.25rem 0;font-size:1.25rem}
+a{color:#075f57}img{width:100%;height:auto;border-radius:6px;border:1px solid #e1ece9}
+.kicker{font-size:.77rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#386b65}footer{margin-top:1rem;color:#3b5b67}
+</style>
+<main><header><a href="./">Back to portfolio</a><h1>Visual results</h1><p>Open the dashboards, maps, figures, reports, and architecture diagrams without reading code first.</p></header>
+<div class="grid">
+<article><div class="kicker">Business dashboard</div><h2>Fulfillment performance</h2><p>Compare order volume and on-time delivery by month and region.</p><a href="./fulfillment-dashboard.html">Open dashboard</a> · <a href="https://github.com/SantosPhilz/data-analytics-case-studies/blob/main/fulfillment-workbook.xlsx">Excel workbook</a></article>
+<article><div class="kicker">Maps and working applications</div><h2>Regional monitoring</h2><p>Change the indicator or reporting period and compare results. The table keeps missing reports separate from zero.</p><a href="./monitoring-explorer.html">Open map</a> · <a href="./indicator-heatmap.html">Open heatmap</a></article>
+<article><div class="kicker">Research poster</div><h2>Repeat sampling and detection</h2><p>See how the chance of at least one detection changes under different assumed detection probabilities.</p><a href="./detection-poster.pdf"><img src="./detection-poster.png" alt="Poster chart: detection probability increases with more independent samples, conditional on presence"></a><p><a href="./detection-poster.pdf">Download poster PDF</a> · <a href="./detection-sample.csv">Chart data CSV</a></p></article>
+<article><div class="kicker">Scientific visualization</div><h2>Onboarding experiment</h2><p>Compare estimated effects and uncertainty for the primary outcome and guardrail.</p><a href="./onboarding-effects.svg"><img src="./onboarding-effects.svg" alt="Point estimates and 95 percent intervals for activation and requests for help"></a><p><a href="https://github.com/SantosPhilz/data-analytics-case-studies/blob/main/experiment-report.md">Read the analysis</a></p></article>
+<article><div class="kicker">Technical architecture</div><h2>Monthly indicator refresh</h2><p>Trace incoming JSON through validation to a published table and audit manifest.</p><a href="./indicator-etl.svg"><img src="./indicator-etl.svg" alt="Indicator refresh architecture: input, validation, CSV and audit output, plus optional Sheets adapter"></a></article>
+<article><div class="kicker">Database schema</div><h2>Customer and sales data</h2><p>See how the SQLite toolkit links customers to transactions before grouping by segment and month.</p><a href="./sqlite-schema.svg"><img src="./sqlite-schema.svg" alt="One customer can have many sales; each sale references one customer"></a></article>
+<article><div class="kicker">Analytical reports</div><h2>Business decisions from sample data</h2><p>See the question, evidence, and recommendation for operations, marketing, and monitoring.</p><a href="https://github.com/SantosPhilz/data-analytics-case-studies/blob/main/decision-briefs.md">Read decision briefs</a> · <a href="https://github.com/SantosPhilz/data-analytics-case-studies/blob/main/Monitoring_Sample.xlsx">Monitoring workbook</a></article>
+<article><div class="kicker">Data science analysis</div><h2>Marker quality and PCA sensitivity</h2><p>Compare the effect of minimum call rates on marker retention and principal component distances.</p><a href="./marker-qc-report.html"><img src="./marker-qc.svg" alt="Retention declines as minimum marker call rates rise"></a><p><a href="./marker-qc-report.html">Read analysis</a> · <a href="./marker-qc-summary.csv">Results table</a> · <a href="./data-science-visual-sources.zip">Code and tests</a></p></article>
+</div><footer>These public samples use simulated or assumed data. No restricted or original source records are included.</footer></main>
+</html>

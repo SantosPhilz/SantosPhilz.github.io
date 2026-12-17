@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="307" role="img" aria-labelledby="title description"><title id="title">Marker retention by call-rate threshold</title><desc id="description">Number of variable markers retained as the minimum call rate increases. The corresponding CSV also reports PCA sensitivity.</desc><rect width="620" height="307" fill="white"/><g font-family="sans-serif" fill="#192d3c"><text x="50" y="29" font-size="21">Marker retention under stricter call rates</text><text x="50" y="53" font-size="14">Simulated livestock marker counts · 420 starting markers</text><path d="M75 66 V245 H550" fill="none" stroke="#78868c"/>
+<polyline points="130.0,80.4 250.0,132.0 370.0,183.6 490.0,224.5" stroke="#176a61" stroke-width="3" fill="none"/>
+<text x="130" y="270" text-anchor="middle">85%</text><circle cx="130" cy="80.3714" r="6" fill="#176a61"/><text x="130" y="67.3714" text-anchor="middle">402</text>
+<text x="250" y="270" text-anchor="middle">90%</text><circle cx="250" cy="131.971" r="6" fill="#176a61"/><text x="250" y="118.971" text-anchor="middle">276</text>
+<text x="370" y="270" text-anchor="middle">95%</text><circle cx="370" cy="183.571" r="6" fill="#176a61"/><text x="370" y="170.571" text-anchor="middle">150</text>
+<text x="490" y="270" text-anchor="middle">98%</text><circle cx="490" cy="224.524" r="6" fill="#176a61"/><text x="490" y="211.524" text-anchor="middle">50</text>
+<text x="300" y="294" text-anchor="middle">Minimum marker call rate</text></g></svg>
