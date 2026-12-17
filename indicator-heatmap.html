@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional monitoring heatmap | sample data</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#193936;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:2rem auto 4rem}header{background:#123d36;color:white;border-radius:20px;padding:1.55rem}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.1em 0;letter-spacing:-.04em}header p{margin:.5em 0}
+fieldset{border:0;padding:1.2rem 0}select{font:inherit;margin-left:.5rem}.panel{padding:1rem;background:white;border:1px solid #d5e0dc;border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:.2rem;font-variant-numeric:tabular-nums}
+th,td{padding:.75rem;text-align:center;min-width:9rem}th:first-child{text-align:left}.up{background:#b4e1d0}.flat{background:#eee9d9}.down{background:#f4caba}
+.missing{background:repeating-linear-gradient(135deg,#f3f5f4,#f3f5f4 6px,#dce4e1 6px,#dce4e1 9px)}small{color:#49645f}header small{color:#d1ede0}
+details{margin-top:1rem}.links{display:flex;gap:1rem;flex-wrap:wrap}a{color:#125f51}
+</style>
+<main><header><small>MONITORING AND EVALUATION · SAMPLE DATA</small><h1>Regional indicator heatmap</h1>
+<p>Compare two reporting rounds, with a record of where reporting is incomplete.</p></header>
+<fieldset><label>Show <select id="mode"><option value="change">Change</option><option value="baseline">Baseline</option><option value="followup">Follow-up</option></select></label></fieldset>
+<section class="panel"><h2>Regional comparison</h2><table><thead><tr><th scope="col">Region</th><th scope="col">Service access</th><th scope="col">Training completion</th><th scope="col">Reporting coverage</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="status" aria-live="polite"></p><small>The change view uses green for increases, orange for decreases and cream for no change. Hatched cells are unavailable, not zero.</small>
+<details><summary>How the rates are calculated</summary><p>Each rate is the reported count divided by its own eligible denominator. Changes are expressed in percentage points and remain unavailable unless both rates are defined. The workbook companion demonstrates a separate matched-site check. Unmatched coverage can affect comparisons, so a change alone does not establish impact.</p></details></section>
+<p class="links"><a href="./">Portfolio home</a><a href="./monitoring-explorer.html">Interactive map</a></p>
+</main><script>
+"use strict";
+const rows=[
+ {region:"North",counts:[[[42,70],[61,82]],[[30,65],[43,67]],[[8,10],[10,10]]]},
+ {region:"South",counts:[[[38,60],[31,63]],[[0,24],[0,28]],[[6,12],[9,12]]]},
+ {region:"East",counts:[[[24,51],null],[[18,42],[28,49]],[[7,11],[8,11]]]},
+ {region:"West",counts:[[[19,45],[28,50]],[[24,40],[30,46]],[null,[6,9]]]}
+];
+const rate=cell=>cell&&cell[1]>0?100*cell[0]/cell[1]:null;
+const show=(x, mode)=>x===null?'Not reported':mode==='change'?(x>0?'+':'')+x.toFixed(1)+' pp':x.toFixed(1)+'%';
+function refresh(){
+  const mode=document.querySelector('#mode').value;
+  let missing=0;
+  document.querySelector('#matrix').innerHTML=rows.map(({region,counts})=>'<tr><th scope="row">'+region+'</th>'+counts.map(([a,b])=>{
+    const bas=rate(a),fol=rate(b),value=mode==='baseline'?bas:mode==='followup'?fol:bas===null||fol===null?null:fol-bas;
+    if(value===null)missing++;
+    const style=value===null?'missing':mode==='change'?(value>0?'up':value<0?'down':'flat'):'flat';
+    const details=(a?a.join('/'):'unavailable')+' to '+(b?b.join('/'):'unavailable');
+    const denominator=mode==='change'?details:((mode==='baseline'?a:b)||[]).join('/');
+    return '<td class="'+style+'"><strong>'+show(value,mode)+'</strong>'+(denominator?'<br><small>'+denominator+'</small>':'')+'</td>';
+  }).join('')+'</tr>').join('');
+  document.querySelector('#status').textContent=missing+' of 12 cells are unavailable in this view.';
+}
+document.querySelector('#mode').addEventListener('change',refresh);refresh();
+</script></html>
