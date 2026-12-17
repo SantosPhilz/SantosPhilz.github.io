@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitoring explorer | illustrative data</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#173c36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:2rem auto 4rem} header{background:#123d36;padding:1.55rem;color:white;border-radius:20px}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:.1em 0;letter-spacing:-.04em}header p{margin:.4em 0}
+fieldset{border:0;padding:1.1rem 0}label{margin-right:1rem}select{font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1rem}
+article{background:white;border:1px solid #d5e0dc;border-radius:14px;padding:1rem;overflow:auto}
+svg{width:100%;height:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.35rem;text-align:right;border-bottom:1px solid #e8eee8}td:first-child,th:first-child{text-align:left}
+small{color:#49645f}header small{color:#d1ede0}.focus:focus{outline:2px solid #0a6bfe;outline-offset:3px}
+</style>
+<main><header><small>MONITORING AND EVALUATION · SYNTHETIC DATA</small><h1>Regional indicator explorer</h1>
+<p>Compare two reporting rounds. An unreported value never becomes zero.</p></header>
+<fieldset>
+<label>Indicator <select id="indicator"><option value="access">Service access</option><option value="completion">Course completion</option><option value="coverage">Survey coverage</option></select></label>
+<label>View <select id="view"><option value="change">Change</option><option value="before">Baseline</option><option value="after">Follow-up</option></select></label>
+</fieldset>
+<div class="grid">
+<article><h2>Schematic map</h2><p><small>Sample regions. Geography and area do not represent real locations or populations.</small></p><svg id="map" role="img" aria-labelledby="map-title" viewBox="0 0 360 200"></svg><p><small id="legend"></small></p></article>
+<article><h2>Indicator table</h2><table><thead><tr><th scope="col">Region</th><th scope="col">Baseline</th><th scope="col">Follow-up</th><th scope="col">Change</th></tr></thead><tbody id="rows"></tbody></table><p id="decision" aria-live="polite"></p></article>
+</div><p><small>Change is follow-up minus baseline in percentage points. Values describe the sample only; neither a change nor a gap proves programme impact.</small></p></main>
+<script>
+"use strict";
+const regions=["North","West","Central","East","South"];
+const polygons=["70,14 200,14 186,71 76,70","20,67 76,70 112,128 17,140","76,70 186,71 220,117 112,128","186,71 200,14 319,28 344,115 220,117","17,140 112,128 220,117 267,178 90,190"];
+const centers=[[136,46],[55,105],[147,99],[264,75],[134,158]];
+const indicators={
+  access:[[60,71],[51,44],[44,56],[39,null],[76,78]],
+  completion:[[38,53],[51,49],[62,67],[null,42],[0,0]],
+  coverage:[[73,70],[36,61],[88,90],[52,61],[42,51]]
+};
+function color(x,view){
+  if(x===null)return "#a8aea9";
+  if(view==="change")return x>=10?"#2d8e74":x>0?"#98caba":x<0?"#d89471":"#ece8d4";
+  return x>=66?"#2d8e74":x>=33?"#98caba":"#ece8d4";
+}
+const fmt=(x,view)=>x===null?"Not reported":view==="change"?(x>0?"+":"")+x+" pp":x+"%";
+function refresh(){
+  const view=document.querySelector("#view").value;
+  const sel=document.querySelector("#indicator");
+  const values=indicators[sel.value].map(([before,after])=>({before,after,change:before===null||after===null?null:after-before}));
+  document.querySelector("#rows").innerHTML=values.map((v,i)=>"<tr><th scope='row'>"+regions[i]+"</th><td>"+fmt(v.before,"before")+"</td><td>"+fmt(v.after,"after")+"</td><td>"+fmt(v.change,"change")+"</td></tr>").join("");
+  document.querySelector("#map").innerHTML="<title id='map-title'>"+sel.options[sel.selectedIndex].text+", "+view+" by region; exact values in table</title>"+values.map((v,i)=>{
+    const x=v[view], [cx,cy]=centers[i];
+    return "<polygon points='"+polygons[i]+"' fill='"+color(x,view)+"' stroke='white' stroke-width='3'><title>"+regions[i]+": "+fmt(x,view)+"</title></polygon>"+
+    "<text x='"+cx+"' y='"+cy+"' text-anchor='middle' font-family='system-ui' font-weight='600' fill='#103529'>"+regions[i]+"</text>";
+  }).join("");
+  document.querySelector("#legend").textContent=view==="change"?
+    "Dark green: +10 pp or more · Light green: increase below 10 pp · Cream: no change · Orange: decrease · Grey: missing":
+    "Dark green: 66% or more · Light green: 33% to below 66% · Cream: below 33% · Grey: missing";
+  const n=values.filter(x=>x[view]===null).length;
+  document.querySelector("#decision").textContent=n? n+" region(s) lack a value for this view. Check completeness before comparing.":"All regions have values for this view.";
+}
+for(const id of ["view","indicator"])document.querySelector("#"+id).addEventListener("change",refresh);
+refresh();
+</script></html>
